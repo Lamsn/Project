@@ -1,0 +1,2603 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+	<title>Test</title>
+</head>
+<body>
+	
+  <p id="Question"><p>
+    <input type="radio" id="1" name="quest" value="1">
+    <label for="1" id="1"></label>
+
+    <input type="radio" id="2" name="quest" value="2">
+    <label for="2" id="2"></label>
+
+    <input type="radio" id="3" name="quest" value="3">
+    <label for="3" id="3"></label>
+
+    <input type="radio" id="4" name="quest" value="4">
+    <label for="4" id="4"></label>
+   <button type="submit" value="Envoyer">Envoyer</button>
+   <p id="Resultat">Choisissez la réponse adéquate :</p>
+  <p id="anecdote">Cliquez sur "envoyer" pour commencer<p>
+<p id="Console"><p>
+</body>
+<script> var questions = [
+ {
+        "id": 1,
+        "question": "Que jette-t-on sur le ring en cas d'abandon durant un match de boxe ?",
+        "propositions": [
+          "Culotte",
+          "Gant",
+          "Éponge",
+          "Protège-dents"
+        ],
+        "réponse": "Éponge",
+        "anecdote": "Durant un match, l'arbitre est le garant principal de la sécurité des boxeurs et peut sanctionner les gestes interdits et dangereux."
+      },
+      {
+        "id": 2,
+        "question": "Quelle espèce d'oiseaux encore présente en Europe gringotte, quiritte ou trille ?",
+        "propositions": [
+          "Rossignol",
+          "Corbeau",
+          "Perroquet",
+          "Moineau"
+        ],
+        "réponse": "Rossignol",
+        "anecdote": "Son chant des plus mélodieux et des plus complexes a fasciné les chercheurs qui ont dénombré 260 séquences différentes."
+      },
+      {
+        "id": 3,
+        "question": "Qui est devenu célèbre grâce au « Poinçonneur des Lilas » sorti en 1958 ?",
+        "propositions": [
+          "Boris Vian",
+          "Serge Gainsbourg",
+          "Charles Trenet",
+          "Johnny Hallyday"
+        ],
+        "réponse": "Serge Gainsbourg",
+        "anecdote": "Un scopitone a été réalisé pour l'occasion par Jean Bacqué, produit par Pathé, montrant Gainsbourg dans le métro parisien."
+      },
+      {
+        "id": 4,
+        "question": "Laquelle de ces professions ne peut-on associer au grand Léonard de Vinci ?",
+        "propositions": [
+          "Auteur dramatique",
+          "Sculpteur",
+          "Botaniste",
+          "Peintre"
+        ],
+        "réponse": "Auteur dramatique",
+        "anecdote": "Léonard de Vinci, génie universel, est souvent décrit comme l'archétype et le symbole de l'homme de la Renaissance."
+      },
+      {
+        "id": 5,
+        "question": "Fils de Laïos et de Jocaste, qui Oedipe a-t-il tué dans la mythologie grecque ?",
+        "propositions": [
+          "Sa mère",
+          "Son fils",
+          "Sa fille",
+          "Son père"
+        ],
+        "réponse": "Son père",
+        "anecdote": "Oedipe est connu pour avoir résolu l'énigme du sphinx et pour s'être rendu involontairement coupable de parricide et d'inceste."
+      },
+      {
+        "id": 6,
+        "question": "En France, à la Libération, combien se retrouvèrent à Notre-Dame de Paris ?",
+        "propositions": [
+          "9 000",
+          "5 000",
+          "13 000",
+          "17 000"
+        ],
+        "réponse": "13 000",
+        "anecdote": "Le général de Gaulle a descendu le 26 août 1944 l'Arc de Triomphe vers Notre-Dame pour un office religieux après la libération de Paris."
+      },
+      {
+        "id": 7,
+        "question": "En quelle année a été bu le premier Coca-Cola concocté par John Pemberton ?",
+        "propositions": [
+          "1946",
+          "1926",
+          "1906",
+          "1886"
+        ],
+        "réponse": "1886",
+        "anecdote": "Contrairement à la chronologie officielle de l'entreprise, Coca-Cola ne s'est pas implantée en France en 1933, mais bien en 1919."
+      },
+      {
+        "id": 8,
+        "question": "Dans quelle ville se sont déroulés les Jeux olympiques de 1900 ?",
+        "propositions": [
+          "Athènes",
+          "Paris",
+          "Rome",
+          "Los Angeles"
+        ],
+        "réponse": "Paris",
+        "anecdote": "Aucune cérémonie d'ouverture ou de fermeture ne fut au programme, excepté un défilé des gymnastes à Vincennes."
+      },
+      {
+        "id": 9,
+        "question": "À quelle substance naturelle ou synthétique la pénicilline est-elle associée ?",
+        "propositions": [
+          "Analgésique",
+          "Soporifique",
+          "Antibiotique",
+          "Anesthésique"
+        ],
+        "réponse": "Antibiotique",
+        "anecdote": "À la base, la pénicilline est une toxine inoffensive pour l'homme synthétisée par certaines espèces de moisissures."
+      },
+      {
+        "id": 10,
+        "question": "Quel prix Nobel Winston Leonard Spencer-Churchill a-t-il reçu en 1953 ?",
+        "propositions": [
+          "Physique",
+          "Paix",
+          "Littérature",
+          "Chimie"
+        ],
+        "réponse": "Littérature",
+        "anecdote": "Winston Churchill reste à ce jour l'unique ancien Premier ministre britannique à avoir reçu, en 1953, le prix Nobel de littérature."
+      },
+      {
+        "id": 11,
+        "question": "« Le train sifflera trois fois » est un western américain de quel réalisateur ?",
+        "propositions": [
+          "George Stevens",
+          "Fred Zinnemann",
+          "Vincente Minnelli",
+          "John Ford"
+        ],
+        "réponse": "Fred Zinnemann",
+        "anecdote": "L'album de Lucky Luke intitulé « Les Dalton à la noce » reprend la trame scénaristique générale et quelques passages-clés du film."
+      },
+      {
+        "id": 12,
+        "question": "En quelle année a-t-on pu assister à l'inauguration du métro parisien ?",
+        "propositions": [
+          "1880",
+          "1900",
+          "1860",
+          "1840"
+        ],
+        "réponse": "1900",
+        "anecdote": "Le métro de Paris comporte à ce jour seize lignes en site propre, essentiellement souterraines, totalisant près de 220 kilomètres."
+      },
+      {
+        "id": 13,
+        "question": "Quel écrivain et journaliste littéraire français fut surnommé le taureau normand ?",
+        "propositions": [
+          "Guy de Maupassant",
+          "Alfred de Musset",
+          "Honoré de Balzac",
+          "Victor Hugo"
+        ],
+        "réponse": "Guy de Maupassant",
+        "anecdote": "C'est un de ses biographes, Paul Morand, qui comparera ce Maupassant au physique robuste et athlétique à un taureau."
+      },
+      {
+        "id": 14,
+        "question": "À quel autre objet peut-on associer le paléophone inventé par Charles Cros ?",
+        "propositions": [
+          "Émetteur",
+          "Téléphone",
+          "Disque à sillon",
+          "Poste de radio"
+        ],
+        "réponse": "Disque à sillon",
+        "anecdote": "Faute de preuve, nul ne peut affirmer que Charles Cros ait pu réellement reproduire en 1877 le son qu'il avait réussi à enregistrer."
+      },
+      {
+        "id": 15,
+        "question": "Durant quel siècle les pins furent-ils plantés dans la forêt des Landes de Gascogne ?",
+        "propositions": [
+          "XIIIe siècle",
+          "XVe siècle",
+          "XIXe siècle",
+          "XVIIe siècle"
+        ],
+        "réponse": "XIXe siècle",
+        "anecdote": "D'une superficie de près d'un million d'hectares, la forêt des Landes est la plus grande forêt artificielle d'Europe occidentale."
+      },
+      {
+        "id": 16,
+        "question": "Monsieur Diafoirus est un médecin issu de l'imagination de quel dramaturge ?",
+        "propositions": [
+          "Voltaire",
+          "Corneille",
+          "Molière",
+          "Rabelais"
+        ],
+        "réponse": "Molière",
+        "anecdote": "« Le Malade imaginaire » est une comédie-ballet en trois actes représentée en 1673 et la dernière comédie écrite par Molière."
+      },
+      {
+        "id": 17,
+        "question": "Par rapport à la vitesse duquel de ces éléments le mètre peut-il se définir ?",
+        "propositions": [
+          "Eau",
+          "Son",
+          "Lumière",
+          "Vent"
+        ],
+        "réponse": "Lumière",
+        "anecdote": "La valeur du mètre est définie comme la distance parcourue par la lumière dans le vide en 1/299 792 458 de seconde."
+      },
+      {
+        "id": 18,
+        "question": "Auquel de ces politiciens français Lénine aurait-il pu expliquer la révolution ?",
+        "propositions": [
+          "Jacques Chirac",
+          "Raymond Barre",
+          "Georges Marchais",
+          "Robert Hue"
+        ],
+        "réponse": "Georges Marchais",
+        "anecdote": "Lénine est à l'origine de la Tchéka, police politique chargée d'éliminer tous les ennemis du nouveau régime qu'il mettait en place."
+      },
+      {
+        "id": 19,
+        "question": "La perle à abdomen remarquable ou plécoptère est en fait...",
+        "propositions": [
+          "Un insecte",
+          "Une fleur",
+          "Un coquillage",
+          "Un oiseau"
+        ],
+        "réponse": "Un insecte",
+        "anecdote": "Les plécoptères sont appelés mouches de pierre car ils se posent très fréquemment sur les pierres en bordure de cours d'eau."
+      },
+      {
+        "id": 20,
+        "question": "Quel prolifique compositeur français est mort à Paris en 1918 ?",
+        "propositions": [
+          "Hector Berlioz",
+          "Georges Bizet",
+          "Édouard Lalo",
+          "Claude Debussy"
+        ],
+        "réponse": "Claude Debussy",
+        "anecdote": "Une part importante de l'oeuvre de Claude Debussy est pour piano et utilise une palette sonore particulièrement riche et évocatrice."
+      },
+      {
+        "id": 21,
+        "question": "Pour quelle profession la ville de Crémone, située dans le nord de l'Italie, est-elle célèbre ?",
+        "propositions": [
+          "Peintre",
+          "Sabotier",
+          "Potier",
+          "Luthier"
+        ],
+        "réponse": "Luthier",
+        "anecdote": "La ville est la patrie d'Antonio Giacomo Stradivari, dit Stradivarius, fabricant de violons, de violoncelles, d'altos et de guitares."
+      },
+      {
+        "id": 22,
+        "question": "Autrefois, la phtisie désignait une des formes de quelle maladie ?",
+        "propositions": [
+          "Tuberculose",
+          "Syphilis",
+          "Lèpre",
+          "Asthme"
+        ],
+        "réponse": "Tuberculose",
+        "anecdote": "La tuberculose est une maladie contagieuse infectieuse causée par une bactérie, avec des signes cliniques variables."
+      },
+      {
+        "id": 23,
+        "question": "Par quel pays Macao a-t-elle été colonisée et administrée durant plus de 400 ans ?",
+        "propositions": [
+          "Angleterre",
+          "Espagne",
+          "Portugal",
+          "Allemagne"
+        ],
+        "réponse": "Portugal",
+        "anecdote": "La ville de Macao est considérée comme le dernier comptoir ainsi que la dernière colonie européenne en Chine et en Asie."
+      },
+      {
+        "id": 24,
+        "question": "Lequel de ces écrivains avait 40 ans à la naissance de Gustave Flaubert ?",
+        "propositions": [
+          "Balzac",
+          "Hugo",
+          "Favre",
+          "Stendhal"
+        ],
+        "réponse": "Balzac",
+        "anecdote": "Gustave Flaubert a marqué la littérature par la profondeur de ses analyses psychologiques et son souci de réalisme."
+      },
+      {
+        "id": 25,
+        "question": "Comment peut-on littéralement traduire le terme république d'Albanie ?",
+        "propositions": [
+          "Pays des chevaux",
+          "Pays des aigles",
+          "Pays des vivants",
+          "Pays des morts"
+        ],
+        "réponse": "Pays des aigles",
+        "anecdote": "Le pays a un régime politique de type démocratie parlementaire, sa capitale est Tirana et sa langue officielle est l'albanais."
+      },
+      {
+        "id": 26,
+        "question": "Dans quel état se trouve la prison américaine de Sing Sing, située sur les rives de l'Hudson ?",
+        "propositions": [
+          "Alabama",
+          "New York",
+          "Texas",
+          "Géorgie"
+        ],
+        "réponse": "New York",
+        "anecdote": "La prison de Sing Sing est classée comme établissement de sécurité maximale et a été le lieu, avant 2004, d'exécutions capitales."
+      },
+      {
+        "id": 27,
+        "question": "Quelle est probablement la rencontre la plus célèbre de Camp David en 1978 ?",
+        "propositions": [
+          "Sadate-Begin",
+          "Clinton-Arafat",
+          "Reagan-Thatcher",
+          "Nixon-Brejnev"
+        ],
+        "réponse": "Sadate-Begin",
+        "anecdote": "Le Camp David, d'une superficie de 50 hectares dans le Maryland, est le lieu de villégiature officiel du président des États-Unis."
+      },
+      {
+        "id": 28,
+        "question": "Dans quel journal est paru le célèbre « J'accuse... ! » d'Émile Zola ?",
+        "propositions": [
+          "Figaro",
+          "Humanité",
+          "Pravda",
+          "Aurore"
+        ],
+        "réponse": "Aurore",
+        "anecdote": "Rédigé au cours de l'affaire Dreyfus, cet article est paru sous la forme d'une lettre ouverte au président français Félix Faure."
+      },
+      {
+        "id": 29,
+        "question": "Dans quel pays coule le Shannon, traversant des successions interminables de lacs ?",
+        "propositions": [
+          "Canada",
+          "Israël",
+          "Irlande",
+          "États-Unis"
+        ],
+        "réponse": "Irlande",
+        "anecdote": "Les 386 kilomètres du fleuve Shannon en font le plus long cours d'eau des Îles Britanniques et le plus abondant par son débit."
+      },
+      {
+        "id": 30,
+        "question": "Quel philosophe français habitait 10, rue Monsieur-le-Prince à Paris ?",
+        "propositions": [
+          "Pierre Leroux",
+          "Anatole France",
+          "Auguste Comte",
+          "Marcel Proust"
+        ],
+        "réponse": "Auguste Comte",
+        "anecdote": "Auguste Comte fut le secrétaire particulier puis collaborateur du comte de Saint-Simon, fondateur du mouvement saint-simonien."
+      }, {
+        "id": 1,
+        "question": "Quel acteur, chanteur et humoriste aimé des français s'appelait André Raimbourg ?",
+        "propositions": [
+          "Bourvil",
+          "Coluche",
+          "Fernandel",
+          "Rufus"
+        ],
+        "réponse": "Bourvil",
+        "anecdote": "Bourvil a reçu le prix du meilleur acteur du festival de Venise pour son rôle dans le film « La Traversée de Paris » de Claude Autant-Lara."
+      },
+      {
+        "id": 2,
+        "question": "Quel fromage représente, avec la baguette et le béret, l'image traditionnelle des Français ?",
+        "propositions": [
+          "Boursin",
+          "Fourme",
+          "Camembert",
+          "Babybel"
+        ],
+        "réponse": "Camembert",
+        "anecdote": "Symbole de son aura, il existe dans le monde entier des collectionneurs de boîtes de camembert appelés tyrosémiophiles."
+      },
+      {
+        "id": 3,
+        "question": "Qui a interprété « L'Homme de la Mancha » aux côtés de Dario Moreno ?",
+        "propositions": [
+          "Salvatore Adamo",
+          "Christian Vidal",
+          "Jacques Brel",
+          "Pierre Rapsat"
+        ],
+        "réponse": "Jacques Brel",
+        "anecdote": "Fort de l'immense succès de Bruxelles, le spectacle est repris au théâtre des Champs-Élysées à Paris dès décembre 1968."
+      },
+      {
+        "id": 4,
+        "question": "Quel roman a souvent été décrit comme le plus représentatif des années folles ?",
+        "propositions": [
+          "David Copperfield",
+          "Germinal",
+          "Moby Dick",
+          "Gatsby le Magnifique"
+        ],
+        "réponse": "Gatsby le Magnifique",
+        "anecdote": "Le public n'a pas bien accueilli ce roman : sur les 75 000 ventes escomptées, 24 000 exemplaires furent vendus à sa sortie."
+      },
+      {
+        "id": 5,
+        "question": "En entomologie, quel insecte est parfois désigné comme demoiselle ?",
+        "propositions": [
+          "Mouche",
+          "Libellule",
+          "Coccinelle",
+          "Moustique"
+        ],
+        "réponse": "Libellule",
+        "anecdote": "On les distingue des libellules au sens strict, surtout par leur corps plus grêle et leurs ailes généralement repliées au repos."
+      },
+      {
+        "id": 6,
+        "question": "Dans quel océan pouvez-vous vous baigner si vous voyagez en Argentine ?",
+        "propositions": [
+          "Indien",
+          "Atlantique",
+          "Arctique",
+          "Pacifique"
+        ],
+        "réponse": "Atlantique",
+        "anecdote": "Le climat est typique de façade orientale des continents, subtropical humide dans le nord et subantarctique dans l'extrême sud du pays."
+      },
+      {
+        "id": 7,
+        "question": "La saignée a peu à peu médicalement remplacé quel hermaphrodite ?",
+        "propositions": [
+          "Sangsue",
+          "Cochenille",
+          "Lombric",
+          "Escargot"
+        ],
+        "réponse": "Sangsue",
+        "anecdote": "Certaines espèces font l'objet d'un usage médicinal mais la diversité des sangsues est encore aujourd'hui mal connue dans le monde."
+      },
+      {
+        "id": 8,
+        "question": "Comment fut aussi appelé le mercure jusqu'au début du XIXe siècle ?",
+        "propositions": [
+          "Étain",
+          "Radon",
+          "Vif-argent",
+          "Gallium"
+        ],
+        "réponse": "Vif-argent",
+        "anecdote": "Le mercure, de symbole Hg, a longtemps été utilisé dans les thermomètres et les batteries avant d'être interdit en 1999."
+      },
+      {
+        "id": 9,
+        "question": "Quel pays a perdu environ quinze pourcents de sa population entre 1939 et 1945 ?",
+        "propositions": [
+          "Tchécoslovaquie",
+          "Norvège",
+          "Pologne",
+          "Luxembourg"
+        ],
+        "réponse": "Pologne",
+        "anecdote": "L'invasion de la Pologne orientale par l'Armée rouge le 17 septembre 1939 asséna un coup fatal au plan de défense polonais."
+      },
+      {
+        "id": 10,
+        "question": "Le tigre à dents de sabre (ou smilodon) est aujourd'hui une espèce...",
+        "propositions": [
+          "Protégée",
+          "Menacée",
+          "Disparue",
+          "Légendaire"
+        ],
+        "réponse": "Disparue",
+        "anecdote": "Semblable au lion, le smilodon était caractérisé par ses longues canines supérieures émergeant devant la mâchoire inférieure."
+      },
+      {
+        "id": 11,
+        "question": "Quel est le diamètre approximatif de la place Charles-de-Gaulle à Paris ?",
+        "propositions": [
+          "200 m",
+          "240 m",
+          "280 m",
+          "160 m"
+        ],
+        "réponse": "240 m",
+        "anecdote": "Encore très connue sous son ancien nom (place de l'Étoile), cette place fut officiellement rebaptisée le 13 novembre 1970."
+      },
+      {
+        "id": 12,
+        "question": "Les USA sont entrés en guerre en 1915 suite au torpillage de quel paquebot ?",
+        "propositions": [
+          "Queen Elisabeth",
+          "Lusitania",
+          "France",
+          "Titanic"
+        ],
+        "réponse": "Lusitania",
+        "anecdote": "Le RMS Lusitania fut torpillé par un sous-marin allemand U-20, le 7 mai 1915, au large de l'Irlande, avec 1 200 passagers à bord."
+      },
+      {
+        "id": 13,
+        "question": "Sur un planisphère, de quel côté se situe le mont Blanc par rapport au lac Léman ?",
+        "propositions": [
+          "Est",
+          "Ouest",
+          "Sud",
+          "Nord"
+        ],
+        "réponse": "Sud",
+        "anecdote": "Le Léman ou lac de Genève est traversé d'est en ouest par le Rhône qui constitue le principal affluent du lac."
+      },
+      {
+        "id": 14,
+        "question": "Quel célèbre peintre florentin a habité le manoir du Cloux, à Amboise ?",
+        "propositions": [
+          "Bernardo Daddi",
+          "Léonard de Vinci",
+          "Valerio Cigoli",
+          "Filippino Lippi"
+        ],
+        "réponse": "Léonard de Vinci",
+        "anecdote": "C'est François 1er qui le mettra à la disposition de Léonard de Vinci qui y vivra trois ans, jusqu'à sa mort le 2 mai 1519."
+      },
+      {
+        "id": 15,
+        "question": "Laquelle de ces tragédies n'a pas été écrite par William Shakespeare ?",
+        "propositions": [
+          "Le Roi Lear",
+          "Antoine et Cléopâtre",
+          "César et Rosalie",
+          "Roméo et Juliette"
+        ],
+        "réponse": "César et Rosalie",
+        "anecdote": "Shakespeare est réputé pour sa maîtrise des formes poétiques et sa capacité à représenter les aspects de la nature humaine."
+      },
+      {
+        "id": 16,
+        "question": "Laquelle de ces professions Beaumarchais n'a-t-il pas exercé ?",
+        "propositions": [
+          "Pâtissier",
+          "Musicien",
+          "Espion",
+          "Négrier"
+        ],
+        "réponse": "Pâtissier",
+        "anecdote": "Figure importante du siècle des Lumières, Beaumarchais est estimé comme un des annonciateurs de la Révolution française."
+      },
+      {
+        "id": 17,
+        "question": "Comment se prénomme le valet de D'Artagnan créé par Alexandre Dumas ?",
+        "propositions": [
+          "Planchet",
+          "Sancho",
+          "Dantès",
+          "Carlos"
+        ],
+        "réponse": "Planchet",
+        "anecdote": "Bien que traité occasionnellement comme un personnage comique, Planchet se montre un serviteur efficace, intelligent et très dévoué."
+      },
+      {
+        "id": 18,
+        "question": "Quelle chanteuse s'est donné « 2 minutes 35 de bonheur » en 1967 ?",
+        "propositions": [
+          "Brigitte Bardot",
+          "Alice Dona",
+          "Sylvie Vartan",
+          "Françoise Hardy"
+        ],
+        "réponse": "Sylvie Vartan",
+        "anecdote": "« 2'35 de bonheur » est le sixième album de Sylvie Vartan, sorti en LP 33 tours en 1967 et chanté aux côtés de son ami Carlos."
+      },
+      {
+        "id": 19,
+        "question": "Quel journal a longtemps été l'organe officiel du Parti Communiste Français ?",
+        "propositions": [
+          "L'Humanité",
+          "Libération",
+          "L'Opinion",
+          "Le Figaro"
+        ],
+        "réponse": "L'Humanité",
+        "anecdote": "Comme de nombreux titres de la presse écrite, le journal fondé par Jean Jaurès bénéficie de subventions de la part de l'État français."
+      },
+      {
+        "id": 20,
+        "question": "Qui Marlon Brando séduit-il dans « Le Dernier Tango à Paris » ?",
+        "propositions": [
+          "Anna Magnani",
+          "Joanne Woodward",
+          "Maria Schneider",
+          "Eva Marie Saint"
+        ],
+        "réponse": "Maria Schneider",
+        "anecdote": "Le réalisateur avait fait le rêve de rencontrer une femme dans la rue et d'avoir avec elle un rapport sexuel sans connaître son nom."
+      },
+      {
+        "id": 21,
+        "question": "Qui incarne la première femme sur terre dans la mythologie grecque ?",
+        "propositions": [
+          "Séléné",
+          "Pandore",
+          "Psyché",
+          "Eurydice"
+        ],
+        "réponse": "Pandore",
+        "anecdote": "La boîte de Pandore contenait notamment la Vieillesse, la Maladie, la Guerre, la Famine, la Misère, la Folie, la Mort et le Vice."
+      },
+      {
+        "id": 22,
+        "question": "Dans quel pays consomme-t-on annuellement le plus de pommes de terre par habitant ?",
+        "propositions": [
+          "Russie",
+          "France",
+          "Inde",
+          "Allemagne"
+        ],
+        "réponse": "Russie",
+        "anecdote": "La pomme de terre est un aliment relativement riche en amidon et parfois considéré comme un féculent."
+      },
+      {
+        "id": 23,
+        "question": "Avec laquelle de ses épouses Clark Gable a-t-il déclaré avoir été le plus heureux ?",
+        "propositions": [
+          "Carole Lombard",
+          "Sylvia Ashley",
+          "Kay Williams",
+          "Josephine Dillon"
+        ],
+        "réponse": "Carole Lombard",
+        "anecdote": "Après son accident d'avion, Carole Lombard deviendra la première femme américaine victime de la Seconde Guerre mondiale."
+      },
+      {
+        "id": 24,
+        "question": "Quel code binaire est aussi appelé code télégraphique Alphabet International ?",
+        "propositions": [
+          "Code morse",
+          "Code Baudot",
+          "Sémaphore",
+          "Code Chappe"
+        ],
+        "réponse": "Code Baudot",
+        "anecdote": "Ce code inventé en 1877, bien que plus riche que le code Morse, ne traite pas les minuscules ni certains symboles."
+      },
+      {
+        "id": 25,
+        "question": "Dans quel pays peut-on manger du maniçoba servi avec du riz ?",
+        "propositions": [
+          "Sénégal",
+          "Brésil",
+          "Vietnam",
+          "Inde"
+        ],
+        "réponse": "Brésil",
+        "anecdote": "Ce plat festif est fait avec des feuilles de la plante Manioc qui ont été finement broyées et bouillies pendant une semaine."
+      },
+      {
+        "id": 26,
+        "question": "Quel élément possède le plus haut point de fusion de tous les métaux ?",
+        "propositions": [
+          "Platine",
+          "Or",
+          "Tungstène",
+          "Nickel"
+        ],
+        "réponse": "Tungstène",
+        "anecdote": "Le tungstène pur est un métal dur allant du gris acier au blanc étain que l'on peut couper à l'aide d'une scie à métaux."
+      },
+      {
+        "id": 27,
+        "question": "Quel romancier s'est suicidé au cyanure quai Voltaire, à Paris ?",
+        "propositions": [
+          "Montherlant",
+          "Butor",
+          "Malraux",
+          "Hemingway"
+        ],
+        "réponse": "Montherlant",
+        "anecdote": "À sa mort en 1972, Montherlant laissera un mot à Jean-Claude Barat, son légataire universel : « Je deviens aveugle. Je me tue »."
+      },
+      {
+        "id": 28,
+        "question": "Jeanne Chauvin fut la première femme en France à exercer quel métier ?",
+        "propositions": [
+          "Pharmacienne",
+          "Ministre",
+          "Banquière",
+          "Avocate"
+        ],
+        "réponse": "Avocate",
+        "anecdote": "Depuis 2017, la bibliothèque de la faculté de droit de l'université publique Paris-Descartes porte le nom de Jeanne Chauvin."
+      },
+      {
+        "id": 29,
+        "question": "Quelle rivière est aussi le plus long affluent du fleuve Mississippi ?",
+        "propositions": [
+          "Missouri",
+          "Minnesota",
+          "Wisconsin",
+          "Arkansas"
+        ],
+        "réponse": "Missouri",
+        "anecdote": "Le Missouri est surnommé Big Muddy car ses eaux charrient du limon visible à son point de confluence avec le Mississippi."
+      },
+      {
+        "id": 30,
+        "question": "Quel célèbre homme politique français est né la même année que Jean-Paul II ?",
+        "propositions": [
+          "Georges Marchais",
+          "Raymond Barre",
+          "François Mitterrand",
+          "Jacques Chirac"
+        ],
+        "réponse": "Georges Marchais",
+        "anecdote": "Le pape Jean-Paul II est généralement considéré par beaucoup comme l'un des meneurs politiques les plus influents du XXe siècle."
+      },
+      {
+        "id": 1,
+        "question": "Le fameux indice IMC permet, après calcul, de savoir si vous êtes...",
+        "propositions": [
+          "En zone inondable",
+          "Imposable",
+          "Surdoué",
+          "En surpoids"
+        ],
+        "réponse": "En surpoids",
+        "anecdote": "Il a été conçu, au départ, pour les adultes de 18 à 65 ans, mais de nouveaux diagrammes de croissance ont vu le jour."
+      },
+      {
+        "id": 2,
+        "question": "Lequel de ces fruits remplis de vitamines désigne une variété de prune ?",
+        "propositions": [
+          "Mirabelle",
+          "Bigarreau",
+          "Griotte",
+          "Kumquat"
+        ],
+        "réponse": "Mirabelle",
+        "anecdote": "C'est une petite prune ronde, de couleur jaune, parfois recouverte d'une mince couche cireuse et comestible appelée pruine."
+      },
+      {
+        "id": 3,
+        "question": "Quelle chanteuse française, star des années 1960, a fini son école en 1963 ?",
+        "propositions": [
+          "Rika Zaraï",
+          "Petula Clark",
+          "Françoise Hardy",
+          "Sheila"
+        ],
+        "réponse": "Sheila",
+        "anecdote": "Figurant sur le deuxième 45T EP de Sheila, « L'école est finie » est son premier véritable tube, et l'un des grands succès de 1963."
+      },
+      {
+        "id": 4,
+        "question": "Quel pays a créé en 1918 une armée appelée Armée rouge ?",
+        "propositions": [
+          "Chine",
+          "RDA",
+          "Cambodge",
+          "U.R.S.S."
+        ],
+        "réponse": "U.R.S.S.",
+        "anecdote": "Cette armée fut mise sur pied dans l'ancien Empire russe par le nouveau pouvoir bolchevik, à la suite de la révolution d'Octobre."
+      },
+      {
+        "id": 5,
+        "question": "En France, à quoi correspondent les 4e et 5e chiffres du numéro de sécu de la carte Vitale ?",
+        "propositions": [
+          "Sexe",
+          "Pays de naissance",
+          "Jour de naissance",
+          "Mois de naissance"
+        ],
+        "réponse": "Mois de naissance",
+        "anecdote": "Elle permet de justifier les droits du titulaire de la carte à la couverture par un organisme social des dépenses de santé."
+      },
+      {
+        "id": 6,
+        "question": "Avec quelle céréale prépare-t-on le pop-corn que l'on peut acheter au cinéma ?",
+        "propositions": [
+          "Blé",
+          "Riz",
+          "Orge",
+          "Maïs"
+        ],
+        "réponse": "Maïs",
+        "anecdote": "Le pop-corn (maïs soufflé ou maïs éclaté) est une céréale soufflée produit par un chauffage fort de grains de maïs."
+      },
+      {
+        "id": 7,
+        "question": "Vu du ciel, lequel de ces monuments offre un aspect circulaire ?",
+        "propositions": [
+          "Angkor Vat",
+          "Cité interdite",
+          "Colisée",
+          "Taj Mahal"
+        ],
+        "réponse": "Colisée",
+        "anecdote": "Sa construction à l'est du Forum Romain a commencé en 70 ap. J.-C., sous l'empereur Vespasien, et s'est achevée en 80 sous Titus."
+      },
+      {
+        "id": 8,
+        "question": "Lequel de ces mots ne désigne pas un os du squelette humain ?",
+        "propositions": [
+          "Marteau",
+          "Axis",
+          "Boulon",
+          "Enclume"
+        ],
+        "réponse": "Boulon",
+        "anecdote": "Le squelette humain est composé de 206 os constants à l'âge adulte (350 à la naissance) et d'un nombre variable d'os surnuméraires."
+      },
+      {
+        "id": 9,
+        "question": "En France, quel accessoire doit-on obligatoirement posséder dans sa voiture ?",
+        "propositions": [
+          "Roue de secours",
+          "Extincteur",
+          "Gilet de sécurité",
+          "Ampoule de phare"
+        ],
+        "réponse": "Gilet de sécurité",
+        "anecdote": "L'obligation faite aux conducteurs de véhicules de porter cet équipement ne remonte en Europe qu'au début des années 2000."
+      },
+      {
+        "id": 10,
+        "question": "Dans une expression argotique, quel nombre est souvent associé aux flics ?",
+        "propositions": [
+          "22",
+          "33",
+          "11",
+          "44"
+        ],
+        "réponse": "22",
+        "anecdote": "En argot, un policier est aussi parfois surnommé poulet, perdreau, flic, keuf, coch, vache, dek, lardu, condé, bleu ou Bourremann."
+      },
+      {
+        "id": 11,
+        "question": "Dans un oeuf, quelle partie fera des bulles une fois arrosée de vinaigre ?",
+        "propositions": [
+          "Blanc et le jaune",
+          "Jaune",
+          "Blanc",
+          "Coquille"
+        ],
+        "réponse": "Coquille",
+        "anecdote": "Sécrétée par la glande coquillière de l'oviducte, elle est composée de carbonates et de phosphates de calcium et de magnésium."
+      },
+      {
+        "id": 12,
+        "question": "Dans la série de B.D. « Placid et Muzo », quel animal est Placid ?",
+        "propositions": [
+          "Renard",
+          "Chien",
+          "Ours",
+          "Souris"
+        ],
+        "réponse": "Ours",
+        "anecdote": "La série a été créée en 1946 par José Cabrero Arnal (dessin) et Pierre Olivier (texte), avant d'être reprise par Jacques Nicolaou."
+      },
+      {
+        "id": 13,
+        "question": "Chez Disney, de quel instrument joue le cochon qui a construit une hutte en bois ?",
+        "propositions": [
+          "Flûte",
+          "Tambourin",
+          "Violon",
+          "Pipeau"
+        ],
+        "réponse": "Violon",
+        "anecdote": "D'après les studios Disney, les trois petits cochons auraient pour cousin Peter Pig, apparu aux côtés de Donald Duck."
+      },
+      {
+        "id": 14,
+        "question": "Lequel de ces noms communs de la langue française est variable ?",
+        "propositions": [
+          "Fiançailles",
+          "Goutte à goutte",
+          "Pince sans-rire",
+          "Week-end"
+        ],
+        "réponse": "Week-end",
+        "anecdote": "Le week-end ou fin de semaine est une période hebdomadaire d'un ou deux jours, généralement le samedi et le dimanche."
+      },
+      {
+        "id": 15,
+        "question": "Laquelle de ces stars était la plus jeune quand elle a eu son premier enfant ?",
+        "propositions": [
+          "Jennifer Lopez",
+          "Lara Fabian",
+          "Britney Spears",
+          "Céline Dion"
+        ],
+        "réponse": "Britney Spears",
+        "anecdote": "Britney Spears a eu deux garçons : Sean Preston Spears-Federline (né en 2005) et Jayden James Spears-Federline (né en 2006)."
+      },
+      {
+        "id": 16,
+        "question": "Quelle est la meilleure note financière d'une entreprise ou d'un État ?",
+        "propositions": [
+          "AAAA+",
+          "AAAA",
+          "AAA+",
+          "AAA"
+        ],
+        "réponse": "AAA",
+        "anecdote": "La notation financière constitue, pour les investisseurs, un critère clé dans l'estimation du risque qu'un investissement comporte."
+      },
+      {
+        "id": 17,
+        "question": "Lequel de ces artistes n'a jamais chanté avec le ténor Luciano Pavarotti ?",
+        "propositions": [
+          "Barry White",
+          "Bono",
+          "Céline Dion",
+          "Garou"
+        ],
+        "réponse": "Garou",
+        "anecdote": "Souvent cité comme le plus populaire chanteur d'opéra depuis Caruso, Pavarotti a chanté les grands airs de Verdi et Puccini."
+      },
+      {
+        "id": 18,
+        "question": "À qui doit-on les chaussures de Lady Gaga dans le clip « Bad Romance » ?",
+        "propositions": [
+          "Stella McCartney",
+          "Karl Lagerfeld",
+          "Jean-Paul Gaultier",
+          "Alexander McQueen"
+        ],
+        "réponse": "Alexander McQueen",
+        "anecdote": "En raison du côté parfois provocateur de certaines de ses collections, Alexander McQueen est souvent surnommé l'Enfant terrible."
+      },
+      {
+        "id": 19,
+        "question": "Laquelle de ces célébrités aurait pu féliciter Eddy Merckx au Tour de France en 1969 ?",
+        "propositions": [
+          "Ludivine Sagnier",
+          "Paris Hilton",
+          "Roger Federer",
+          "Laetitia Casta"
+        ],
+        "réponse": "Laetitia Casta",
+        "anecdote": "Comprenant 22 étapes sur 4 117 km, il s'agit du premier des cinq Tours de France remportés par Eddy Merckx."
+      },
+      {
+        "id": 20,
+        "question": "Qui a chorégraphié la comédie musicale « Le Roi Soleil », présentée au public en 2005 ?",
+        "propositions": [
+          "Kamel Ouali",
+          "Philippe Lafeuille",
+          "Maurice Béjart",
+          "Vincent Dunoyer"
+        ],
+        "réponse": "Kamel Ouali",
+        "anecdote": "C'est le chorégraphe français Kamel Ouali qui a coordonné le « Disney Talents » des jeunes talents à Paris, dont il a été le directeur."
+      },
+      {
+        "id": 21,
+        "question": "Notre planète Terre se situe entre quelles autres planètes ?",
+        "propositions": [
+          "Mars et Vénus",
+          "Jupiter et Saturne",
+          "Pluton et Mercure",
+          "Uranus et Jupiter"
+        ],
+        "réponse": "Mars et Vénus",
+        "anecdote": "La Terre est une planète du Système solaire, la troisième plus proche du Soleil et la cinquième plus grande (taille et masse)."
+      },
+      {
+        "id": 22,
+        "question": "Laquelle de ces femmes a dit oui à son futur époux, mais pas en 2011 ?",
+        "propositions": [
+          "Charlène Wittstock",
+          "Kate Middleton",
+          "Pénélope Cruz",
+          "Kate Moss"
+        ],
+        "réponse": "Pénélope Cruz",
+        "anecdote": "Depuis novembre 2007, elle est en couple avec l'acteur espagnol Javier Bardem, qu'elle épousa en juillet 2010 aux Bahamas."
+      },
+      {
+        "id": 23,
+        "question": "Dans quelle préparation un oeuf est-il cuit dans sa coquille ?",
+        "propositions": [
+          "Mollet",
+          "Au miroir",
+          "Poché",
+          "En cocotte"
+        ],
+        "réponse": "Mollet",
+        "anecdote": "L'oeuf mollet est un oeuf cuit à l'eau bouillante dans sa coquille, plus longtemps qu'un oeuf à la coque et moins longtemps qu'un oeuf dur."
+      },
+      {
+        "id": 24,
+        "question": "Lequel de ces éléments chimiques est correctement associé à son symbole ?",
+        "propositions": [
+          "Au pour Or",
+          "B pour Plomb",
+          "CA pour Carbone",
+          "H pour Oxygène"
+        ],
+        "réponse": "Au pour Or",
+        "anecdote": "Ce symbole, choisi par Berzelius, est formé des deux premières lettres du mot latin aurum (de même sens)."
+      },
+      {
+        "id": 25,
+        "question": "Laquelle de ces propositions désigne un gaz presque inerte et sans couleur ?",
+        "propositions": [
+          "Radium",
+          "Néon",
+          "Manganèse",
+          "Magnésium"
+        ],
+        "réponse": "Néon",
+        "anecdote": "Le néon est un gaz noble qui donne une lueur rougeâtre distinctive lorsqu'il est utilisé dans les tubes à vide et les lampes néon."
+      },
+      {
+        "id": 26,
+        "question": "Lequel de ces états a sa capitale située le plus au sud du globe ?",
+        "propositions": [
+          "Australie",
+          "Afrique du Sud",
+          "Nouvelle Zélande",
+          "Argentine"
+        ],
+        "réponse": "Nouvelle Zélande",
+        "anecdote": "Très isolée géographiquement, la Nouvelle-Zélande est située à 2000 km de l'Australie, dont elle est séparée par la mer de Tasman."
+      },
+      {
+        "id": 27,
+        "question": "Dans lequel de ces jeux prend-on des cartes dans une pioche centrale ?",
+        "propositions": [
+          "Whist",
+          "Pouilleux",
+          "Huit américain",
+          "Nain jaune"
+        ],
+        "réponse": "Huit américain",
+        "anecdote": "Ce jeu a été popularisé par le jeu Uno qui en reprend les principes dans une version commerciale, plus simple et plus attractive."
+      },
+      {
+        "id": 28,
+        "question": "Vers quelle année les habitants de la Terre sont-ils montés à un milliard ?",
+        "propositions": [
+          "1600",
+          "1700",
+          "1800",
+          "1900"
+        ],
+        "réponse": "1800",
+        "anecdote": "Le nombre d'êtres humains vivant sur Terre à un instant donné fut estimé à 7,55 milliards au 1er juillet 2017."
+      },
+      {
+        "id": 29,
+        "question": "Lequel de ces adjectifs de couleur est invariable, ne prenant pas de s au pluriel ?",
+        "propositions": [
+          "Ocre",
+          "Violet",
+          "Vert",
+          "Beige"
+        ],
+        "réponse": "Ocre",
+        "anecdote": "Les ocres rouges naturelles peuvent être extraites à l'état naturel ou produites artificiellement par calcination de l'ocre jaune."
+      },
+      {
+        "id": 30,
+        "question": "Que contiennent les boîtes collectionnées par un philuméniste ?",
+        "propositions": [
+          "Pièces",
+          "Allumettes",
+          "Parfums",
+          "Capsules"
+        ],
+        "réponse": "Allumettes",
+        "anecdote": "L'Association vitolphilique et philuménique française (AVPF) créée peu après 1954 compte aujourd'hui près de 500 collectionneurs."
+      },
+        {
+        "id": 1,
+        "question": "Aux JO de 1992, dans quel sport une équipe fut-elle surnommée « Dream Team » ?",
+        "propositions": [
+          "Athlétisme",
+          "Tennis",
+          "Basket-ball",
+          "Escrime"
+        ],
+        "réponse": "Basket-ball",
+        "anecdote": "La Dream Team est considérée comme la plus grande équipe de tous les temps et est entrée au Basketball Hall of Fame en 2010."
+      },
+      {
+        "id": 2,
+        "question": "Lequel de ces ingrédients vous permettra de réussir une mayonnaise traditionnelle ?",
+        "propositions": [
+          "Vin blanc",
+          "Farine",
+          "Lait",
+          "Oeuf"
+        ],
+        "réponse": "Oeuf",
+        "anecdote": "La mayonnaise est une sauce froide à base d'huile émulsionnée dans un mélange de jaune d'oeuf et de vinaigre, ou de jus de citron."
+      },
+      {
+        "id": 3,
+        "question": "En informatique, quel petit symbole signale un fichier joint attaché à un e-mail ?",
+        "propositions": [
+          "Trombone",
+          "Gomme",
+          "Élastique",
+          "Trousse"
+        ],
+        "réponse": "Trombone",
+        "anecdote": "L'envoi d'un e-mail avec une pièce jointe de 1 Mo consomme 7,5 g équivalent de fer, soit le poids d'une pièce de 1 euro."
+      },
+      {
+        "id": 4,
+        "question": "De quel pays est originaire la recette du cappuccino et de sa coiffe de lait ?",
+        "propositions": [
+          "Colombie",
+          "Italie",
+          "Brésil",
+          "Espagne"
+        ],
+        "réponse": "Italie",
+        "anecdote": "Ce café est servi dans une grande tasse, à base d'un expresso et coiffé de lait chauffé à la vapeur jusqu'à le faire mousser."
+      },
+      {
+        "id": 5,
+        "question": "Quelle profession un maître queux exerce-t-il dans une grande maison ?",
+        "propositions": [
+          "Coiffeur",
+          "Cuisinier",
+          "Pianiste",
+          "Amuseur"
+        ],
+        "réponse": "Cuisinier",
+        "anecdote": "Le chef cuisinier est le responsable en cuisine du processus complet de confection des plats, des mets ou des repas d'une cuisine."
+      },
+      {
+        "id": 6,
+        "question": "Lequel de ces objets ne fait pas partie des armes du jeu de société Cluedo ?",
+        "propositions": [
+          "Pied de biche",
+          "Revolver",
+          "Chandelier",
+          "Clé anglaise"
+        ],
+        "réponse": "Pied de biche",
+        "anecdote": "Les joueurs doivent découvrir parmi eux qui est le meurtrier d'un crime commis dans un manoir anglais, le Manoir Tudor."
+      },
+      {
+        "id": 7,
+        "question": "Quelles pâtes en forme de cylindres farcit-on avant de les cuire au four ?",
+        "propositions": [
+          "Lasagnes",
+          "Tortellinis",
+          "Cannellonis",
+          "Raviolis"
+        ],
+        "réponse": "Cannellonis",
+        "anecdote": "D'origine italienne, on trouve également des cannelloni de spécialité corse, qui peuvent contenir de la cervelle d'agneau ou du brocciu."
+      },
+      {
+        "id": 8,
+        "question": "Lequel de ces aliments le comte Dracula craint-il avec effroi ?",
+        "propositions": [
+          "Ail",
+          "Concombre",
+          "Tomate",
+          "Ciboulette"
+        ],
+        "réponse": "Ail",
+        "anecdote": "Dracula peut se transformer en loup, en chauve-souris, en chien, en brouillard et en particules de lumière."
+      },
+      {
+        "id": 9,
+        "question": "Sur la musique de quel groupe Valérie Lemercier a-t-elle présenté les Césars 2007 ?",
+        "propositions": [
+          "Kassav'",
+          "Franky Vincent",
+          "Zouk Machine",
+          "Philippe Lavil"
+        ],
+        "réponse": "Zouk Machine",
+        "anecdote": "Cette 32e cérémonie des César fut présidée au théâtre du Châtelet par Claude Brasseur et dédiée à la mémoire de Philippe Noiret."
+      },
+      {
+        "id": 10,
+        "question": "Lequel de ces pays est le seul à posséder un drapeau bicolore ?",
+        "propositions": [
+          "Colombie",
+          "Japon",
+          "Gabon",
+          "Seychelles"
+        ],
+        "réponse": "Japon",
+        "anecdote": "Le drapeau est blanc avec un grand disque rouge en son centre représentant le soleil (la déesse shinto du soleil Amaterasu)."
+      },
+      {
+        "id": 11,
+        "question": "À quel jeu de cartes souvent coloré doit-on distribuer et jouer de droite à gauche ?",
+        "propositions": [
+          "Rami",
+          "Bridge",
+          "Tarot",
+          "Poker fermé"
+        ],
+        "réponse": "Tarot",
+        "anecdote": "Les différents jeux de tarot permettent de jouer au tarocchini italien ou au tarot français, ou d'en faire un usage occulte et mystique."
+      },
+      {
+        "id": 12,
+        "question": "Selon la commission de terminologie, David Guetta serait un...",
+        "propositions": [
+          "Mixeur",
+          "Platiniste",
+          "Passeur de disques",
+          "Vinyliste"
+        ],
+        "réponse": "Platiniste",
+        "anecdote": "Kool Herc fut le premier DJ qui mixa deux disques réglés sur le même BPM, faisant ainsi une transition appelée un calage tempo."
+      },
+      {
+        "id": 13,
+        "question": "Fin 2012, lequel de ces hommes de télévision avait moins de 70 ans ?",
+        "propositions": [
+          "J-P Elkabbach",
+          "M. Drucker",
+          "Ph. Gildas",
+          "J-P Foucault"
+        ],
+        "réponse": "J-P Foucault",
+        "anecdote": "Jean-Pierre Foucault est un des rares animateurs à être salarié en contrat à durée indéterminée sur TF1."
+      },
+      {
+        "id": 14,
+        "question": "Laquelle de ces personnalités du cinéma est née le plus tard ?",
+        "propositions": [
+          "Robin Williams",
+          "Bill Murray",
+          "Al Pacino",
+          "Anthony Hopkins"
+        ],
+        "réponse": "Robin Williams",
+        "anecdote": "Débutant au cinéma dans le rôle-titre du « Popeye » de Robert Altman, il se fit connaître avec la série télévisée « Mork and Mindy »."
+      },
+      {
+        "id": 15,
+        "question": "Quelle série télé a débuté par l'épisode « Surtout pas de neige à Hawaii » ?",
+        "propositions": [
+          "Dallas",
+          "Magnum",
+          "Kojak",
+          "Dynastie"
+        ],
+        "réponse": "Magnum",
+        "anecdote": "Lorsqu'on lui a proposé le rôle de Thomas Magnum, Tom Selleck était sur le point de mettre un terme à sa carrière d'acteur."
+      },
+      {
+        "id": 16,
+        "question": "Assis à une table dressée à la française, votre verre à vin rouge est posé à droite du...",
+        "propositions": [
+          "Coquetier",
+          "Verre à vin blanc",
+          "Pain de table",
+          "Verre à eau"
+        ],
+        "réponse": "Verre à eau",
+        "anecdote": "Des affinités ou antipathies des personnes placées côte à côte dépend très largement l'ambiance, et donc la réussite du repas."
+      },
+      {
+        "id": 17,
+        "question": "Laquelle de ces villes est située la plus au nord ?",
+        "propositions": [
+          "Copenhague",
+          "Saint Petersbourg",
+          "Reykjavik",
+          "Stockholm"
+        ],
+        "réponse": "Reykjavik",
+        "anecdote": "Reykjavik se situe à 250 km au sud du cercle polaire arctique, ce qui en fait la capitale la plus septentrionale d'un État souverain."
+      },
+      {
+        "id": 18,
+        "question": "Aux États-Unis, quel arbre de plus de 83 mètres de haut se nomme General Sherman ?",
+        "propositions": [
+          "Thuya",
+          "Baobab",
+          "Séquoia",
+          "Eucalyptus"
+        ],
+        "réponse": "Séquoia",
+        "anecdote": "Ce séquoia géant, situé dans le parc national de Sequoia (Californie, États-Unis), a un âge estimé à environ 2 200 ans."
+      },
+      {
+        "id": 19,
+        "question": "Selon le code de la route français, que signale un « H » majuscule noir ?",
+        "propositions": [
+          "Une clinique",
+          "Un motel",
+          "Un héliport",
+          "Une halte routière"
+        ],
+        "réponse": "Une clinique",
+        "anecdote": "Il ne faut pas confondre le même panneau écrit avec la lettre H majuscule en blanc qui désigne quant à lui un hôpital."
+      },
+      {
+        "id": 20,
+        "question": "Dans quelle recette un oeuf dur est-il farci de mayonnaise et de jaune écrasé ?",
+        "propositions": [
+          "Bégonia",
+          "Mimosa",
+          "Hortensia",
+          "Camélia"
+        ],
+        "réponse": "Mimosa",
+        "anecdote": "L'origine de l'oeuf mimosa remonte à la Rome antique où déjà des oeufs pelés et coupés en quatre étaient servis garnis de sauces."
+      },
+      {
+        "id": 21,
+        "question": "Laquelle de ces célébrités fort convoitées ne fut jamais mariée ?",
+        "propositions": [
+          "Luis Mariano",
+          "George Sand",
+          "Paul Verlaine",
+          "Jean Gabin"
+        ],
+        "réponse": "Luis Mariano",
+        "anecdote": "Luis Mariano accéda à la célébrité en 1945 grâce à « La Belle de Cadix », opérette de Francis Lopez, devenant ainsi le « prince de l'opérette »."
+      },
+      {
+        "id": 22,
+        "question": "En épousant le prince Charles, Camilla Parker Bowles est devenue duchesse de...",
+        "propositions": [
+          "Londres",
+          "Kent",
+          "Cambridge",
+          "Cornouailles"
+        ],
+        "réponse": "Cornouailles",
+        "anecdote": "Le site officiel mentionne qu'elle devrait utiliser le titre de Son Altesse royale la princesse consort, lors de son accession au trône."
+      },
+      {
+        "id": 23,
+        "question": "Laquelle de ces épices ne pousse pas en état naturel ?",
+        "propositions": [
+          "Muscade",
+          "Cardamone",
+          "Curry",
+          "Paprika"
+        ],
+        "réponse": "Curry",
+        "anecdote": "Les épices varient selon la tradition culturelle nationale ou régionale, la pratique religieuse et les préférences familiales."
+      },
+      {
+        "id": 24,
+        "question": "Quel insecte possède des espèces dites « champignonnistes » ?",
+        "propositions": [
+          "Fourmi",
+          "Puceron",
+          "Mouche",
+          "Cloporte"
+        ],
+        "réponse": "Fourmi",
+        "anecdote": "Les morceaux de feuilles mâchés servent de substrat pour la culture du champignon, dont les fourmis vont ensuite se nourrir."
+      },
+      {
+        "id": 25,
+        "question": "Lequel de ces objets Florent Pagny ne chante-t-il pas dans « Ma liberté de penser » ?",
+        "propositions": [
+          "Cuillères",
+          "Lave vaisselle",
+          "Micro-ondes",
+          "Télé"
+        ],
+        "réponse": "Lave vaisselle",
+        "anecdote": "La chanson fait référence aux démêlés du chanteur avec le fisc français. Il sera condamné en 2005 pour « fraude fiscale »."
+      },
+      {
+        "id": 26,
+        "question": "Quel légume du bassin méditerranéen prépare-t-on « à la fontenelle » ?",
+        "propositions": [
+          "Haricot verts",
+          "Asperges",
+          "Maïs",
+          "Tomates"
+        ],
+        "réponse": "Asperges",
+        "anecdote": "Les asperges sont depuis longtemps utilisées comme légumes et plantes médicinales, en raison de leurs propriétés diurétiques."
+      },
+      {
+        "id": 27,
+        "question": "Avec quel poisson prépare-t-on la spécialité provençale appelée « brandade » ?",
+        "propositions": [
+          "Sardine",
+          "Espadon",
+          "Thon",
+          "Morue"
+        ],
+        "réponse": "Morue",
+        "anecdote": "Jusqu'à l'invention des réfrigérateurs, la seule façon de conserver le cabillaud était de le saler et de le sécher (« morue »)."
+      },
+      {
+        "id": 28,
+        "question": "Laquelle de ces propositions désigne une race française de mouton ?",
+        "propositions": [
+          "Cul noir limousin",
+          "Bleu du Maine",
+          "Cou clair du Bery",
+          "Setter rouge"
+        ],
+        "réponse": "Bleu du Maine",
+        "anecdote": "De grande taille, la toison du Bleu du Maine est blanche mais sa tête et l'extrémité de ses pattes sont de couleur gris-bleu à noir."
+      },
+      {
+        "id": 29,
+        "question": "Dans quel film la première James Bond girl française a-t-elle joué ?",
+        "propositions": [
+          "Thunderball",
+          "Casino Royale",
+          "Opération Tonnerre",
+          "Goldfinger"
+        ],
+        "réponse": "Opération Tonnerre",
+        "anecdote": "Claudine Auger a été première dauphine de Miss Monde 1958 avant de devenir la toute première James Bond girl française."
+      },
+      {
+        "id": 30,
+        "question": "Lequel de ces chanteurs a participé à la première tournée des Enfoirés en 1989 ?",
+        "propositions": [
+          "Michel Sardou",
+          "Bénabar",
+          "MC Solaar",
+          "Patrick Fiori"
+        ],
+        "réponse": "Michel Sardou",
+        "anecdote": "Les Enfoirés est le nom que prend depuis 1985 un regroupement d'artistes pour chanter au profit des Restos du Coeur."
+      },
+      {
+        "id": 1,
+        "question": "Avec quel célèbre trader la Société générale est-elle en froid depuis 2010 ?",
+        "propositions": [
+          "Jérôme Kerviel",
+          "Serge Dassault",
+          "Alain Cayzac",
+          "Georges Besse"
+        ],
+        "réponse": "Jérôme Kerviel",
+        "anecdote": "Jérôme Kerviel fut jugé responsable de la totalité des pertes enregistrées par la Société générale, soit 4,9 milliards d'euros."
+      },
+      {
+        "id": 2,
+        "question": "Quel projet de lunettes à réalité augmentée fut conçu en 2012 par Google ?",
+        "propositions": [
+          "Google Glass",
+          "Google Cardboard",
+          "Google Rift",
+          "Google Homido"
+        ],
+        "réponse": "Google Glass",
+        "anecdote": "La production fut suspendue en 2015, les Google Glass étant arrivées au point mort par leur manque d'applications et leur prix."
+      },
+      {
+        "id": 3,
+        "question": "Quel est le nom du charismatique fondateur et propriétaire du site Megaupload ?",
+        "propositions": [
+          "Kim Dotcom",
+          "Michael Jary",
+          "Nicolas Born",
+          "Robert Capa"
+        ],
+        "réponse": "Kim Dotcom",
+        "anecdote": "Le gouvernement américain a annoncé avoir récupéré 65 millions de dollars de la fortune détournée de Kim Schmitz, alias Kim Dotcom."
+      },
+      {
+        "id": 4,
+        "question": "Qui a été choisi par TF1 comme successeur de Laurence Ferrari au journal de 20 heures ?",
+        "propositions": [
+          "Thomas Hugues",
+          "Julien Arnaud",
+          "Gilles Bouleau",
+          "Jacques Legros"
+        ],
+        "réponse": "Gilles Bouleau",
+        "anecdote": "Discret et sobre, respecté en interne, son image tranche avec celle de ses prédécesseurs et porte ses fruits en termes d'audience."
+      },
+      {
+        "id": 5,
+        "question": "Quel écureuil préhystérique est probablement le plus célèbre du cinéma ?",
+        "propositions": [
+          "Scrat",
+          "Eddy",
+          "Spip",
+          "Alvin"
+        ],
+        "réponse": "Scrat",
+        "anecdote": "Scrat, l'écureuil à dents de sabre, est doublé par Chris Wedge dans toutes les versions étrangères, l'écureuil n'ayant aucun dialogue."
+      },
+      {
+        "id": 6,
+        "question": "Quel groupe punk rock a chanté en public une chanson anti-Poutine à Moscou ?",
+        "propositions": [
+          "Zap Mama",
+          "Nina Sky",
+          "Blonde Electra",
+          "Pussy Riot"
+        ],
+        "réponse": "Pussy Riot",
+        "anecdote": "Elles furent condamnées en 2012 à deux ans d'emprisonnement pour vandalisme et incitation à la haine religieuse."
+      },
+      {
+        "id": 7,
+        "question": "Combien de temps a duré le mariage entre Johnny Depp et Vanessa Paradis ?",
+        "propositions": [
+          "12 ans",
+          "8 ans",
+          "14 ans",
+          "10 ans"
+        ],
+        "réponse": "14 ans",
+        "anecdote": "Vanessa Paradis et Johnny Depp ont vécu avec leurs enfants à Los Angeles ainsi que dans leur propriété française du Var."
+      },
+      {
+        "id": 8,
+        "question": "Quel petit objet les automobilistes français doivent-ils posséder depuis juillet 2012 ?",
+        "propositions": [
+          "GPS",
+          "Sapin magique",
+          "Triangle",
+          "Éthylotest"
+        ],
+        "réponse": "Éthylotest",
+        "anecdote": "Il existe deux types d'éthylotest : chimiques, composés d'un réactif et électroniques, qui comportent une sonde."
+      },
+      {
+        "id": 9,
+        "question": "Quelle opposante à la dictature de son pays a reçu le prix Nobel de la paix en 1991 ?",
+        "propositions": [
+          "Salima Ghezali",
+          "Aung San Suu Kyi",
+          "Radhia Nasraoui",
+          "Rosa Taikon"
+        ],
+        "réponse": "Aung San Suu Kyi",
+        "anecdote": "Bien que la Birmanie ait entamé une transition démocratique, le gouvernement doit composer avec une armée puissante."
+      },
+      {
+        "id": 10,
+        "question": "Quel appareil a été débranché par France Telecom après 30 ans de service ?",
+        "propositions": [
+          "Diatonis",
+          "Fax",
+          "Minitel",
+          "Téléscripteur"
+        ],
+        "réponse": "Minitel",
+        "anecdote": "Ce terminal informatique était destiné à la connexion au service français de Vidéotex baptisé Télétel, exploité entre 1980 et 2012."
+      },
+      {
+        "id": 11,
+        "question": "Comment le module « Titan » de Facebook fut-il surnommé par les internautes ?",
+        "propositions": [
+          "Messenger hunter",
+          "Twitter eraser",
+          "Skype grabber",
+          "Gmail killer"
+        ],
+        "réponse": "Gmail killer",
+        "anecdote": "Aux USA, il apparaît que le leader du marché est clairement Yahoo, suivi par Hotmail et Google avec 15 % de part du marché."
+      },
+      {
+        "id": 12,
+        "question": "Quel avion solaire André Borschberg a-t-il posé à Ouarzazate après un vol de 700 km ?",
+        "propositions": [
+          "Helios",
+          "Centurion",
+          "Solar Impulse",
+          "Sunseeker"
+        ],
+        "réponse": "Solar Impulse",
+        "anecdote": "Le projet vise à faire voler de nuit comme de jour un avion monoplace à moteurs électriques alimentés par l'énergie solaire."
+      },
+      {
+        "id": 13,
+        "question": "Quel titre du groupe Muse a été choisi comme hymne officiel pour les JO de Londres ?",
+        "propositions": [
+          "Survival",
+          "Liquid State",
+          "Dig Down",
+          "Uno"
+        ],
+        "réponse": "Survival",
+        "anecdote": "Il sera interprété lors de la cérémonie d'ouverture des Jeux, de la remise des médailles et à chaque retransmission télévisuelle."
+      },
+      {
+        "id": 14,
+        "question": "Quelle actrice a incarné le docteur Cuddy dans « Dr House » pendant sept saisons ?",
+        "propositions": [
+          "Lisa Edelstein",
+          "Sela Ward",
+          "Olivia Wilde",
+          "Jennifer Morrison"
+        ],
+        "réponse": "Lisa Edelstein",
+        "anecdote": "En tant que végane, elle milite activement en faveur d'un mode de vie rejetant toute exploitation animale."
+      },
+      {
+        "id": 15,
+        "question": "Quel était le nom initial de la tablette tactile fabriquée par Microsoft ?",
+        "propositions": [
+          "Kin",
+          "Lumia",
+          "Zune",
+          "Surface"
+        ],
+        "réponse": "Surface",
+        "anecdote": "PixelSense est un système informatique utilisant la technologie surface computing basé sur Windows Vista SP1 sur un écran tactile."
+      },
+      {
+        "id": 16,
+        "question": "Quelle chaîne de télévision francophone est sans conteste LA chaîne de la mode ?",
+        "propositions": [
+          "Gulli",
+          "Paris Première",
+          "Canal J",
+          "Numéro 23"
+        ],
+        "réponse": "Paris Première",
+        "anecdote": "Paris Première est une chaîne de télévision généraliste nationale française de la TNT créée en 1986 qui appartient au Groupe M6."
+      },
+      {
+        "id": 17,
+        "question": "Quelle actrice incarne une mère toxico dans le film « The Town » de Ben Affleck ?",
+        "propositions": [
+          "Jennifer Garner",
+          "Rebecca Hall",
+          "Sharon Stone",
+          "Blake Lively"
+        ],
+        "réponse": "Blake Lively",
+        "anecdote": "Victor Garber, qui incarne l'un des otages du premier braquage, a présidé la cérémonie de mariage de Ben Affleck et Jennifer Garner."
+      },
+      {
+        "id": 18,
+        "question": "Quelle société est à ce jour le leader mondial des producteurs audiovisuels ?",
+        "propositions": [
+          "RT Nederland",
+          "Eyeworks",
+          "Endemol",
+          "Momento"
+        ],
+        "réponse": "Endemol",
+        "anecdote": "Endemol est une société néerlandaise spécialisée dans la production d'émissions de flux : télé-réalité, magazines et divertissements."
+      },
+      {
+        "id": 19,
+        "question": "Quelle console de jeux vidéo portable de Sony a remplacé la PSP en 2012 ?",
+        "propositions": [
+          "Game Gear",
+          "N-Gage",
+          "Neo-Geo X",
+          "Vita"
+        ],
+        "réponse": "Vita",
+        "anecdote": "La console, compatible Bluetooth, Wi-Fi, et 3G en option, comprend deux sticks analogiques et un écran tactile OLED capacitif."
+      },
+      {
+        "id": 20,
+        "question": "Quel groupe britannique est considéré comme l'un des porte-drapeaux de la Britpop ?",
+        "propositions": [
+          "The Fall",
+          "Elastica",
+          "Blur",
+          "Milburn"
+        ],
+        "réponse": "Blur",
+        "anecdote": "En 1997, Blur a rompu avec la Britpop en sortant un album homonyme qui atteindra la première place des charts."
+      },
+      {
+        "id": 21,
+        "question": "Combien de dollars aurait rapporté en cinq ans à la firme Apple son célèbre iPhone ?",
+        "propositions": [
+          "150 milliards",
+          "60 milliards",
+          "120 milliards",
+          "90 milliards"
+        ],
+        "réponse": "150 milliards",
+        "anecdote": "L'iPhone reste à ce jour l'appareil qui a transformé le marché des téléphones intelligents en en faisant des produits de masse."
+      },
+      {
+        "id": 22,
+        "question": "Rachel Legrain-Trapani a été élue Miss France, mais de quelle année ?",
+        "propositions": [
+          "2011",
+          "2013",
+          "2007",
+          "2009"
+        ],
+        "réponse": "2007",
+        "anecdote": "Début 2008, elle intègre la bande du 6-9 avec Bruno Guillon, où elle tient une chronique dans « Faites entrer l'invité » sur la chaîne NRJ12."
+      },
+      {
+        "id": 23,
+        "question": "Quel chien est avec Jean Dujardin une des stars du film « The Artist » ?",
+        "propositions": [
+          "Clément",
+          "Uggie",
+          "Blondi",
+          "Balto"
+        ],
+        "réponse": "Uggie",
+        "anecdote": "Recueilli tout jeune par le dresseur colombien Omar von Muller, Uggie laissera ses empreintes sur le Walk of Fame."
+      },
+      {
+        "id": 24,
+        "question": "Quelle année marqua le 300ème anniversaire de la naissance de Jean-Jacques Rousseaux ?",
+        "propositions": [
+          "2002",
+          "1982",
+          "2012",
+          "1992"
+        ],
+        "réponse": "2012",
+        "anecdote": "Une controverse opposera ceux qui estiment que Rousseau est en quelque sorte le père des totalitarismes et ceux qui l'en exonèrent."
+      },
+      {
+        "id": 25,
+        "question": "Quel outil de microblogage pour entreprises a été racheté en 2012 par Microsoft ?",
+        "propositions": [
+          "LinkedIn",
+          "Viadeo",
+          "Myspace",
+          "Yammer"
+        ],
+        "réponse": "Yammer",
+        "anecdote": "Selon TechCrunch en septembre 2010, le service était utilisé par un million d'utilisateurs au sein de 80 000 entreprises dans le monde."
+      },
+      {
+        "id": 26,
+        "question": "Quel auteur des « Allumettes suédoises » est décédé le 28 juin 2012 à 88 ans ?",
+        "propositions": [
+          "Pierre Biron",
+          "Robert Sabatier",
+          "Lucien Gachon",
+          "Georges Conchon"
+        ],
+        "réponse": "Robert Sabatier",
+        "anecdote": "Aussi connu comme Robert Vellerut, il fut membre du comité d'honneur de la Maison internationale des poètes de Saint-Malo."
+      },
+      {
+        "id": 27,
+        "question": "À qui les Rolling Stones ont-ils confié leur logo pour leur 50e anniversaire ?",
+        "propositions": [
+          "Kenny Scharf",
+          "Shephard Fairey",
+          "Anthony Clark",
+          "Curtis Kulig"
+        ],
+        "réponse": "Shephard Fairey",
+        "anecdote": "Issu de la scène du skateboard, Shephard Fairey s'est d'abord fait connaître par les autocollants « André the Giant Has a Posse »."
+      },
+      {
+        "id": 28,
+        "question": "Quel anniversaire la célèbre marque de lunettes Ray-Ban a-t-elle fêté en 2012 ?",
+        "propositions": [
+          "Ses 100 ans",
+          "Ses 25 ans",
+          "Ses 75 ans",
+          "Ses 50 ans"
+        ],
+        "réponse": "Ses 75 ans",
+        "anecdote": "L'US Air Force a commandé en 1933 un modèle pour ses pilotes de chasse qui pris le nom d'Aviator à sa commercialisation en 1936."
+      },
+      {
+        "id": 29,
+        "question": "Qui est le manager de la chanteuse et actrice Jane Birkin ?",
+        "propositions": [
+          "Steve Goncalves",
+          "Adam Alpert",
+          "Olivier Gluzman",
+          "Tim Smith"
+        ],
+        "réponse": "Olivier Gluzman",
+        "anecdote": "Presque totalement absente au cinéma dans les années 1990, Jane Birkin reviendra auréolée d'un statut d'icône dans ses films."
+      },
+      {
+        "id": 30,
+        "question": "Quel est le titre de la comédie musicale des Spice Girls présentée en 2012 ?",
+        "propositions": [
+          "Holler",
+          "Viva Forever",
+          "Too Much",
+          "Headlines"
+        ],
+        "réponse": "Viva Forever",
+        "anecdote": "Après une conférence de presse à l'hôtel Saint Pancras, « Viva Forever » fut à l'affiche en 2012 au Picadilly Theatre à Londres."
+      },
+      {
+        "id": 1,
+        "question": "En quelle année Donald Trump a-t-il remporté l'élection présidentielle ?",
+        "propositions": [
+          "2015",
+          "2016",
+          "2014",
+          "2017"
+        ],
+        "réponse": "2016",
+        "anecdote": "Il renverse la tendance annoncée en particulier en Floride, en Caroline du Nord, dans le Wisconsin et en Pennsylvanie."
+      },
+      {
+        "id": 2,
+        "question": "Quelle tour possédant un studio de télévision a servi de décor à l'émission « The Apprentice » ?",
+        "propositions": [
+          "Axa Center",
+          "Paramount Plaza",
+          "Citicorp Building",
+          "Trump Tower"
+        ],
+        "réponse": "Trump Tower",
+        "anecdote": "La Trump Tower est construite sur le site de l'ancienne boutique phare de Bonwit Teller, un grand magasin de luxe fondé en 1895."
+      },
+      {
+        "id": 3,
+        "question": "De quel célèbre boxeur Donald Trump a-t-il été un temps le conseiller financier ?",
+        "propositions": [
+          "Tony Tucker",
+          "James Smith",
+          "Frank Bruno",
+          "Mike Tyson"
+        ],
+        "réponse": "Mike Tyson",
+        "anecdote": "Parmi les matchs de boxe accueillis au Trump Plaza, on se souvient du combat de Michael Spinks contre Mike Tyson en 1988."
+      },
+      {
+        "id": 4,
+        "question": "À quel équivalent du Tour de France Trump a-t-il donné son nom entre 1989 et 1990 ?",
+        "propositions": [
+          "Trump Cycle",
+          "Trump Horizon",
+          "Cyclo Trump",
+          "Tour de Trump"
+        ],
+        "réponse": "Tour de Trump",
+        "anecdote": "Trump abandonnera après la seconde édition, du fait des difficultés financières que connaissent alors ses principales entreprises."
+      },
+      {
+        "id": 5,
+        "question": "Duquel de ces concours de beauté Donald Trump n'a-t-il jamais été propriétaire ?",
+        "propositions": [
+          "Miss Univers",
+          "Miss Europe",
+          "Miss Teen USA",
+          "Miss USA"
+        ],
+        "réponse": "Miss Europe",
+        "anecdote": "Insatisfait des conditions de diffusion de ses concours sur CBS, Donald Trump a transféré ceux-ci en 2002 sur NBC."
+      },
+      {
+        "id": 6,
+        "question": "Quelle était la « phrase fétiche » prononcée par Donald Trump dans « The Apprentice » ?",
+        "propositions": [
+          "Trop facile !",
+          "Pas de chance !",
+          "Vous êtes viré !",
+          "C'est un détail !"
+        ],
+        "réponse": "Vous êtes viré !",
+        "anecdote": "La première année a rapporté à Trump 50 000 dollars par épisode (soit environ 700 000 dollars pour la première saison)."
+      },
+      {
+        "id": 7,
+        "question": "Quel est le prénom de la première dame des États-Unis suite à l'élection de Donald Trump ?",
+        "propositions": [
+          "Ivana",
+          "Ivanka",
+          "Melania",
+          "Marla"
+        ],
+        "réponse": "Melania",
+        "anecdote": "Melania Knauss est un mannequin originaire de Slovénie avec laquelle il a un fils, Barron William Trump, né le 20 mars 2006."
+      },
+      {
+        "id": 8,
+        "question": "Qui a été nommé par Donald Trump en janvier 2017 haut conseiller au président ?",
+        "propositions": [
+          "Rudy Giuliani",
+          "Chris Christie",
+          "Jared Kushner",
+          "Rex Tillerson"
+        ],
+        "réponse": "Jared Kushner",
+        "anecdote": "Jared Kushner, promoteur immobilier, est marié à une des filles de Donald Trump, l'ancien mannequin Ivanka Trump."
+      },
+      {
+        "id": 9,
+        "question": "De quelle émission télévisée de télé-réalité Donald Trump a-t-il été l'animateur ?",
+        "propositions": [
+          "Spin City",
+          "The Apprentice",
+          "The Job",
+          "WWE Raw"
+        ],
+        "réponse": "The Apprentice",
+        "anecdote": "La 2 327ème étoile lui est décernée en 2007 sur le Hollywood Walk of Fame, au titre de son émission de téléréalité « The Apprentice »."
+      },
+      {
+        "id": 10,
+        "question": "Face à qui Donald Trump a-t-il remporté les élections présidentielles de 2016 ?",
+        "propositions": [
+          "Barack Obama",
+          "Bill Clinton",
+          "Hillary Clinton",
+          "George W. Bush"
+        ],
+        "réponse": "Hillary Clinton",
+        "anecdote": "Sa campagne se caractérise par un positionnement populiste, nationaliste, isolationniste, protectionniste et climato-sceptique."
+      },
+      {
+        "id": 11,
+        "question": "Quel casino acheté par Donald Trump fut à l'époque le casino le plus cher jamais construit ?",
+        "propositions": [
+          "Dunes",
+          "Riviera",
+          "Luxor",
+          "Taj Mahal"
+        ],
+        "réponse": "Taj Mahal",
+        "anecdote": "Après des années de pertes, le Trump Taj Mahal est racheté en 2016 près de 300 millions de dollars par le milliardaire Carl Icahn."
+      },
+      {
+        "id": 12,
+        "question": "Auprès de combien de frères et soeurs Donald Trump a-t-il évolué étant jeune ?",
+        "propositions": [
+          "Quatre",
+          "Cinq",
+          "Deux",
+          "Trois"
+        ],
+        "réponse": "Quatre",
+        "anecdote": "Quatrième d'une famille de cinq enfants, Donald Trump est le fils de Fred Trump et de son épouse Mary Anne Trump."
+      },
+      {
+        "id": 13,
+        "question": "Dans quel domaine Donald Trump a-t-il obtenu en mai 1968 un Baccalauréat universitaire ?",
+        "propositions": [
+          "Marketing",
+          "Langues vivantes",
+          "Biologie",
+          "Économie"
+        ],
+        "réponse": "Économie",
+        "anecdote": "Pendant ses études, il travaille pour l'entreprise familiale, Elizabeth Trump et Son, qui porte le nom de sa grand-mère paternelle."
+      },
+      {
+        "id": 14,
+        "question": "À qui Donald Trump a-t-il confié la gestion du Plaza Hotel acquis pour 400 millions de dollars ?",
+        "propositions": [
+          "Tony Schwarz",
+          "Jared Kushner",
+          "Lev Leviev",
+          "Ivana Trump"
+        ],
+        "réponse": "Ivana Trump",
+        "anecdote": "Le bâtiment actuel, construit en 1907, est un immeuble massif dont l'esthétique rappelle celle des châteaux français de la Renaissance."
+      },
+      {
+        "id": 15,
+        "question": "Pour quel sport Donald Trump a-t-il fait l'acquisition d'un terrain à Balmedie en Écosse ?",
+        "propositions": [
+          "Squash",
+          "Golf",
+          "Rugby",
+          "Ski"
+        ],
+        "réponse": "Golf",
+        "anecdote": "Malgré l'opposition de résidents, il crée un terrain de golf sur une zone pourtant déclarée « site d'intérêt scientifique particulier »."
+      },
+      {
+        "id": 16,
+        "question": "Dans quel quartier de Manhattan l'agence « Trump Model Management » est-elle située ?",
+        "propositions": [
+          "SoHo",
+          "Harlem",
+          "NoLIta",
+          "Tribeca"
+        ],
+        "réponse": "SoHo",
+        "anecdote": "« Trump Model Management » a fait venir près de 250 mannequins étrangères pour les faire travailler dans l'industrie de la mode."
+      },
+      {
+        "id": 17,
+        "question": "Pour quel personnage fictif du cinéma Bob Gale s'est-il inspiré de Donald Trump ?",
+        "propositions": [
+          "Sam Baines",
+          "Marty McFly",
+          "Emmett Brown",
+          "Biff Tannen"
+        ],
+        "réponse": "Biff Tannen",
+        "anecdote": "Biff Tannen est devenu milliardaire dans un futur alternatif dans le film à succès « Retour vers le futur 2 »."
+      },
+      {
+        "id": 18,
+        "question": "Via quel sport Donald Trump s'est-il lié d'amitié avec Vince et Linda McMahon ?",
+        "propositions": [
+          "Le cyclisme",
+          "Le rafting",
+          "Le catch",
+          "Le tennis"
+        ],
+        "réponse": "Le catch",
+        "anecdote": "Linda McMahon a versé pas moins de six millions de dollars à Donald Trump pour sa campagne présidentielle."
+      },
+      {
+        "id": 19,
+        "question": "Quel président avait déjà utilisé le slogan : « Rendons sa grandeur à l'Amérique ! » ?",
+        "propositions": [
+          "Barack Obama",
+          "Jimmy Carter",
+          "Ronald Reagan",
+          "Bill Clinton"
+        ],
+        "réponse": "Ronald Reagan",
+        "anecdote": "Donald Trump a annoncé sa candidature aux primaires républicaines présidentielles américaines le 16 juin 2015."
+      },
+      {
+        "id": 20,
+        "question": "À sa prise de fonction comme président américain, Donald Trump était... ",
+        "propositions": [
+          "Pauvre",
+          "Démocrate",
+          "Grand favori",
+          "Le plus âgé"
+        ],
+        "réponse": "Le plus âgé",
+        "anecdote": "À sa prise de fonction, Donald Trump est le président américain le plus âgé (70 ans) et le plus riche jamais élu."
+      },
+      {
+        "id": 21,
+        "question": "La remise à neuf de quel hôtel constitua la première affaire importante de Donald Trump ?",
+        "propositions": [
+          "Marina",
+          "Plaza Hotel",
+          "Wollman Rink",
+          "Grand Hyatt Hotel"
+        ],
+        "réponse": "Grand Hyatt Hotel",
+        "anecdote": "Le chantier fut en grande partie financé par une prêt de 70 millions de dollars négocié par Fred Trump avec le groupe Hyatt."
+      },
+      {
+        "id": 22,
+        "question": "Dans combien de longs-métrages de cinéma Donald Trump a-t-il fait des apparitions ?",
+        "propositions": [
+          "Six",
+          "Quatre",
+          "Douze",
+          "Huit"
+        ],
+        "réponse": "Douze",
+        "anecdote": "Donald Trump est apparu dans douze longs-métrages de cinéma et quatorze séries télévisées, généralement dans son propre rôle."
+      },
+      {
+        "id": 23,
+        "question": "Dans quel roman Donald Trump est-il considéré comme un modèle par Patrick Bateman ?",
+        "propositions": [
+          "Don Quichotte",
+          "Millénium",
+          "American Psycho",
+          "Dracula"
+        ],
+        "réponse": "American Psycho",
+        "anecdote": "Donald Trump est aussi souvent comparé à Charles Foster Kane, le personnage principal de « Citizen Kane », chef-d'oeuvre d'Orson Welles."
+      },
+      {
+        "id": 24,
+        "question": "En quelle année la Trump Tower, résidence principale de Donald Trump, fut-elle terminée ?",
+        "propositions": [
+          "2003",
+          "1973",
+          "1983",
+          "1993"
+        ],
+        "réponse": "1983",
+        "anecdote": "L'immeuble est terminé en 1983 et héberge par la suite le penthouse qui sert de résidence principale à Donald Trump."
+      },
+      {
+        "id": 25,
+        "question": "Quel est le prix de la carte de membre du club privé du Mar-a-Lago à Palm Beach ?",
+        "propositions": [
+          "5 000 $",
+          "15 000 $",
+          "300 000 $",
+          "150 000 $"
+        ],
+        "réponse": "150 000 $",
+        "anecdote": "En 1985, Trump fait l'acquisition de la résidence de luxe Mar-a-Lago à Palm Beach (Floride) pour la somme de 5 millions de dollars."
+      },
+      {
+        "id": 26,
+        "question": "Avec quel journaliste américain Donald Trump a-t-il publié son autobiographie ?",
+        "propositions": [
+          "Tony Schwarz",
+          "William Goldman",
+          "Dave Barry",
+          "Dan Simmons"
+        ],
+        "réponse": "Tony Schwarz",
+        "anecdote": "Énorme succès de librairie, l'ouvrage restera pendant treize semaines en tête de la New York Times Best Seller list."
+      },
+      {
+        "id": 27,
+        "question": "En quelle année Donald Trump a-t-il reçu son étoile sur le Hollywood Walk of Fame ?",
+        "propositions": [
+          "2010",
+          "2007",
+          "2000",
+          "2003"
+        ],
+        "réponse": "2007",
+        "anecdote": "Via l'émission télévisée « The Apprentice », Donald Trump fut remercié pour sa contribution au divertissement télévisuel."
+      },
+      {
+        "id": 28,
+        "question": "Combien de délégués Donald Trump a-t-il dû recueillir pour obtenir l'investiture en 2016 ?",
+        "propositions": [
+          "1 389",
+          "1 237",
+          "1 016",
+          "1 148"
+        ],
+        "réponse": "1 237",
+        "anecdote": "Après sa large victoire dans l'État de New York, il est devenu le seul candidat capable de recueillir les 1 237 délégués nécessaires."
+      },
+      {
+        "id": 29,
+        "question": "Combien de titres de presse Donald Trump a-t-il recueilli, contre 200 pour Hillary Clinton ?",
+        "propositions": [
+          "66",
+          "26",
+          "6",
+          "46"
+        ],
+        "réponse": "6",
+        "anecdote": "Le décompte fut réalisé par Politico qui estime qu' « aucun candidat n'avait jamais reçu aussi peu de soutiens dans la presse »."
+      },
+      {
+        "id": 30,
+        "question": "Quel groupe a sorti en 1990 une chanson intitulée « Donald Trump », écrite par Prince ?",
+        "propositions": [
+          "Pleasure",
+          "Funkadelic",
+          "The Time",
+          "Heatwave"
+        ],
+        "réponse": "The Time",
+        "anecdote": "Dans l'intervalle entre 1984 et 1989, plusieurs membres du groupe The Time ont mené d'importantes carrières solos."
+      },
+      {
+        "id": 1,
+        "question": "À qui doit-on une biographie détaillée de la chanteuse britannique Amy Winehouse ?",
+        "propositions": [
+          "Mitch Winehouse",
+          "Mark Ronson",
+          "Damian Marley",
+          "Pete Doherty"
+        ],
+        "réponse": "Mitch Winehouse",
+        "anecdote": "Amy Winehouse a attiré l'attention des médias pour son look, notamment sa coiffure, ses tatouages et son eye-liner."
+      },
+      {
+        "id": 2,
+        "question": "Quel festival se déroulant à Longchamp est dédié à la lutte contre le Sida ?",
+        "propositions": [
+          "Solidays",
+          "Magnitudes",
+          "Garorock",
+          "Décibulles"
+        ],
+        "réponse": "Solidays",
+        "anecdote": "Les artistes qui interviennent à Solidays acceptent un cachet réduit ou se produisent bénévolement par solidarité au projet."
+      },
+      {
+        "id": 3,
+        "question": "Qui incarne un trentenaire un peu loser dans la série « Bref » ?",
+        "propositions": [
+          "Rémi Gaillard",
+          "Benoît Delépine",
+          "Kyan Khojandi",
+          "Jérôme Commandeur"
+        ],
+        "réponse": "Kyan Khojandi",
+        "anecdote": "À ses débuts, Kyan Khojandi a tourné dans plusieurs tutoriels pour l'entreprise d'entretien et de réparation de véhicules Norauto."
+      },
+      {
+        "id": 4,
+        "question": "Quel ouvrage écrit par Adolf Hitler est passé en domaine public en 2016 ?",
+        "propositions": [
+          "Exodus",
+          "America",
+          "Lhassa",
+          "Mein Kampf"
+        ],
+        "réponse": "Mein Kampf",
+        "anecdote": "Jusqu'en 2015, le Land de Bavière, héritier d'Adolf Hitler, a exercé pleinement et de façon responsable ses droits d'auteur."
+      },
+      {
+        "id": 5,
+        "question": "Quel ancien culturiste a été gouverneur de Californie de 2003 à 2011 ?",
+        "propositions": [
+          "Rolph",
+          "Schwarzenegger",
+          "Reagan",
+          "Davis"
+        ],
+        "réponse": "Schwarzenegger",
+        "anecdote": "Il fut d'abord surnommé le Chêne autrichien puis Schwarzy pendant sa carrière d'acteur et plus récemment Governator."
+      },
+      {
+        "id": 6,
+        "question": "Quelle saga cinématographique propose les aventures de Bella Swan et Edward Cullen ?",
+        "propositions": [
+          "Clueless",
+          "Jawbreaker",
+          "Twilight",
+          "Outsiders"
+        ],
+        "réponse": "Twilight",
+        "anecdote": "Les acteurs principaux sont Kristen Stewart, dans le rôle de Bella Swan, et Robert Pattinson, dans le rôle du vampire Edward Cullen."
+      },
+      {
+        "id": 7,
+        "question": "Quel ancien membre des Beatles a fêté ses 70 ans le 18 juin 2012 ?",
+        "propositions": [
+          "John Lennon",
+          "Ringo Starr",
+          "George Harrison",
+          "Paul McCartney"
+        ],
+        "réponse": "Paul McCartney",
+        "anecdote": "Il est l'unique détenteur d'un disque de rhodium décerné en 1979 par le Guinness Book pour 200 millions de copies vendues."
+      },
+      {
+        "id": 8,
+        "question": "Quel spectacle musical arrivé à Paris a présenté des nones de San Francisco ?",
+        "propositions": [
+          "Sister Act",
+          "Wicked",
+          "Grease",
+          "Lazarus"
+        ],
+        "réponse": "Sister Act",
+        "anecdote": "Après son succès retentissant à Londres, New York et Paris, la comédie musicale « Sister Act » a mis les pieds à Montréal."
+      },
+      {
+        "id": 9,
+        "question": "Quelle émission télévisée culte est une création de Jean Libon et Marco Lamensch ?",
+        "propositions": [
+          "Cargo de Nuit",
+          "Luna Park",
+          "Lollipop",
+          "Strip-tease"
+        ],
+        "réponse": "Strip-tease",
+        "anecdote": "Le générique de l'émission, « Batumambe », est une reprise d'un groupe malien interprétée, par la fanfare « Combo Belge »."
+      },
+      {
+        "id": 10,
+        "question": "À quel âge Michael Jackson a-t-il succombé à une overdose médicamenteuse ?",
+        "propositions": [
+          "50 ans",
+          "55 ans",
+          "40 ans",
+          "45 ans"
+        ],
+        "réponse": "50 ans",
+        "anecdote": "Septième d'une famille de neuf enfants, il a chanté avec ses frères à six ans et commencé une carrière pro à l'âge de onze ans."
+      },
+      {
+        "id": 11,
+        "question": "Dans quel film Olivier Assayas revisite-t-il les années 1970 ?",
+        "propositions": [
+          "Doubles vies",
+          "Désordre",
+          "Carlos",
+          "Après mai"
+        ],
+        "réponse": "Après mai",
+        "anecdote": "À l'exception de Lola Créton (et d'André Marcon et Martin Loizillon dans des seconds rôles), les acteurs sont tous débutants au cinéma."
+      },
+      {
+        "id": 12,
+        "question": "Quel interprète de « Sexy Back » a joué dans le film « The Social Network » ?",
+        "propositions": [
+          "Justin Nozuka",
+          "Adam Levine",
+          "Justin Timberlake",
+          "Bobby Caldwell"
+        ],
+        "réponse": "Justin Timberlake",
+        "anecdote": "Justin Timberlake a accédé à la reconnaissance en 2010 par son incarnation de Sean Parker dans le biopic de David Fincher."
+      },
+      {
+        "id": 13,
+        "question": "Quelle comédie de Bruno Podalydès réunit son frère Denis et Valérie Lemercier ?",
+        "propositions": [
+          "Liberté-Oléron",
+          "Comme un avion",
+          "Adieu Berthe",
+          "Dieu seul me voit"
+        ],
+        "réponse": "Adieu Berthe",
+        "anecdote": "Pour Isabelle Regnier du Monde, « Adieu Berthe » est le film le plus accompli, le plus totalement enthousiasmant de son auteur."
+      },
+      {
+        "id": 14,
+        "question": "Quel opérateur a été choisi pour déployer la 3G et 4G dans le métro parisien ?",
+        "propositions": [
+          "Free mobile",
+          "Bouygues Telecom",
+          "SFR",
+          "Orange"
+        ],
+        "réponse": "SFR",
+        "anecdote": "Publiés en 2017, les résultats des mesures effectués par l'ARCEP montrent que moins d'un quart des lignes est couvert en 3G/4G."
+      },
+      {
+        "id": 15,
+        "question": "Dans quelle série télévisée sur les chevaux retrouve-t-on Dustin Hoffman ?",
+        "propositions": [
+          "Big Love",
+          "Hung",
+          "Arliss",
+          "Luck"
+        ],
+        "réponse": "Luck",
+        "anecdote": "La chaîne HBO a décidé d'annuler la série à la suite de la mort de trois chevaux durant le tournage de la deuxième saison."
+      },
+      {
+        "id": 16,
+        "question": "Quel comédien interprète le rôle de Marius dans « Les Bronzés font du ski » ?",
+        "propositions": [
+          "Éric Ruf",
+          "Maurice Chevit",
+          "Marcel Cuvelier",
+          "Roger Dumas"
+        ],
+        "réponse": "Maurice Chevit",
+        "anecdote": "Maurice Chevit a remporté un Molière du meilleur comédien dans un second rôle en 2002 pour « Conversation avec mon père »."
+      },
+      {
+        "id": 17,
+        "question": "Avec quel film Kad Merad est-il passé pour la première fois derrière la caméra ?",
+        "propositions": [
+          "Monsieur Papa",
+          "Marseille",
+          "Baron noir",
+          "Bis"
+        ],
+        "réponse": "Monsieur Papa",
+        "anecdote": "Depuis 2014, Kad Merad a enchaîné les déceptions commerciales en comédie ainsi qu'avec sa seconde réalisation en solo, « Marseille »."
+      },
+      {
+        "id": 18,
+        "question": "Quel écrivain et poète chinois a reçu le prix de la paix des libraires allemands ?",
+        "propositions": [
+          "Jia Pingwa",
+          "Bo Yang",
+          "Liao Yiwu",
+          "Su Tong"
+        ],
+        "réponse": "Liao Yiwu",
+        "anecdote": "De 1990 à 1994, l'écrivain Liao Yiwu fut emprisonné après avoir dénoncé la répression des manifestations de la place Tian'anmen."
+      },
+      {
+        "id": 19,
+        "question": "Quel tableau de Picasso représente Françoise Gilot enceinte de leur fille Paloma ?",
+        "propositions": [
+          "Ma Jolie",
+          "Parade",
+          "Femme assise",
+          "Le Baiser"
+        ],
+        "réponse": "Femme assise",
+        "anecdote": "En mai 1943, elle rencontre Picasso, alors amant de Dora Maar. Elle devient sa compagne en 1944 et la mère de deux de ses enfants."
+      },
+      {
+        "id": 20,
+        "question": "Quel journaliste a été retenu 33 jours en captivité par les FARC en Colombie ?",
+        "propositions": [
+          "Roméo Langlois",
+          "Grégoire Deniau",
+          "Daniel Leconte",
+          "Bertrand Coq"
+        ],
+        "réponse": "Roméo Langlois",
+        "anecdote": "En 2013, Roméo Langlois a remporté le prix Albert-Londres pour son reportage « Colombie : à balles réelles », diffusé sur France 24."
+      },
+      {
+        "id": 21,
+        "question": "Quel chorégraphe plasticien a signé une nouvelle mise en scène de « Tannhäuser » ?",
+        "propositions": [
+          "Christian Rizzo",
+          "Bernardo Montet",
+          "Boris Charmatz",
+          "Philippe Jamet"
+        ],
+        "réponse": "Christian Rizzo",
+        "anecdote": "« Tannhäuser » est le cinquième opéra de Richard Wagner et le deuxième de ses dix opéras principaux joués à Bayreuth."
+      },
+      {
+        "id": 22,
+        "question": "Quel garçon grimace dans une polaire rouge sur la pochette du premier album de Placebo ?",
+        "propositions": [
+          "David Fox",
+          "Stefan Olsdal",
+          "Steve Hewitt",
+          "Brian Molko"
+        ],
+        "réponse": "David Fox",
+        "anecdote": "Le style musical et les textes de Placebo, formé en 1994, se distinguent par une inclination romantique exacerbée."
+      },
+      {
+        "id": 23,
+        "question": "Quel pianiste et organiste fut également le directeur du musée Marmottan-Monet ?",
+        "propositions": [
+          "Jacques Taddei",
+          "Jules Grison",
+          "Paul Berthier",
+          "Charles Desmazures"
+        ],
+        "réponse": "Jacques Taddei",
+        "anecdote": "Le 16 janvier 2006, il fut nommé inspecteur général de l'Éducation nationale par le ministre de l'Éducation nationale Gilles de Robien."
+      },
+      {
+        "id": 24,
+        "question": "Quel photographe reconnu se distingue par sa vision de la crise industrielle anglaise ?",
+        "propositions": [
+          "Larry Towell",
+          "Josef Koudelka",
+          "Jim Goldberg",
+          "Chris Killip"
+        ],
+        "réponse": "Chris Killip",
+        "anecdote": "Kris Killip est le premier lauréat à avoir reçu en 1989 le prix Henri-Cartier-Bresson (ou prix HCB) décerné tous les deux ans."
+      },
+      {
+        "id": 25,
+        "question": "Qui Valérie Trierweiler a-t-elle soutenu avec son « regrettable » tweet en 2012 ?",
+        "propositions": [
+          "Olivier Falorni",
+          "Lucien Grand",
+          "Thierry Breton",
+          "Didier Quentin"
+        ],
+        "réponse": "Olivier Falorni",
+        "anecdote": "Le 14 juin, Martine Aubry annonce qu'Olivier Falorni ne fera pas partie du groupe parlementaire socialiste à l'Assemblée nationale."
+      },
+      {
+        "id": 26,
+        "question": "Qui a obtenu le Prix du Roman Social avec son roman « Un homme jetable » ?",
+        "propositions": [
+          "Aude Walker",
+          "Isabelle Jarry",
+          "Sylvie Denis",
+          "Vanessa Caffin"
+        ],
+        "réponse": "Aude Walker",
+        "anecdote": "Fin 2012, elle est nommée rédactrice en chef du magazine Stylist, dont elle assure le lancement avec Audrey Diwan."
+      },
+      {
+        "id": 27,
+        "question": "Qui a découvert le bacille de la peste dans une cabane de Hong Kong en juin 1894 ?",
+        "propositions": [
+          "Saturnin Arloing",
+          "Alexandre Yersin",
+          "Léon Le Minor",
+          "Jean-Paul Chiron"
+        ],
+        "réponse": "Alexandre Yersin",
+        "anecdote": "Alexandre Yersin est le fondateur de l'École de Médecine de Hanoi en 1902 (actuelle faculté de Médecine) dont il est le premier directeur."
+      },
+      {
+        "id": 28,
+        "question": "Quel film réalisé par Andres Baiz dévoile une forme de cruauté purement féminine ?",
+        "propositions": [
+          "El paramo",
+          "Inside",
+          "Roa",
+          "Satanas"
+        ],
+        "réponse": "Inside",
+        "anecdote": "Andrés Andi Baiz, né en 1975, est un réalisateur et écrivain colombien diplômé de la Tisch School of the Arts de New York."
+      },
+      {
+        "id": 29,
+        "question": "Pour quel rachat Microsoft a-t-il avoué en 2012 avoir dépensé 6 milliards pour rien  ?",
+        "propositions": [
+          "NetCarta",
+          "Interse",
+          "Firefly",
+          "aQuantive"
+        ],
+        "réponse": "aQuantive",
+        "anecdote": "Avant l'acquisition, aQuantive se classait au quatorzième rang mondial en matière de chiffre d'affaires parmi les agences de pub."
+      },
+      {
+        "id": 30,
+        "question": "De quelle jeune femme Victor Hugo était-il fou amoureux ?",
+        "propositions": [
+          "Anne Levinck",
+          "Marie Aycard",
+          "Fanny Reybaud",
+          "Léonie d'Aunet"
+        ],
+        "réponse": "Léonie d'Aunet",
+        "anecdote": "Son statut de pair de France permet à Hugo d'échapper aux poursuites tandis que Léonie d'Aunet passe deux mois en prison."
+      }  
+    ]
+var bouton = document.querySelector("button")
+var question = questions[Math.floor((Math.random() * questions.length))];
+var random;
+var streak;
+bouton.onclick = function(){
+  try{
+  //document.getElementById("Console").innerHTML = document.getElementsByTagName("label")[3].innerHTML + question["réponse"];
+  if ((document.getElementsByTagName("input")[0].checked &&  document.getElementsByTagName("label")[0].innerHTML === question["réponse"]) || (document.getElementsByTagName("input")[1].checked &&  document.getElementsByTagName("label")[1].innerHTML === question["réponse"]) || (document.getElementsByTagName("input")[2].checked &&  document.getElementsByTagName("label")[2].innerHTML === question["réponse"]) || (document.getElementsByTagName("input")[3].checked &&  document.getElementsByTagName("label")[3].innerHTML === question["réponse"])){
+    streak+=1;
+    questions.splice(randomQ, 1)
+    if (questions.length === 0){
+      document.getElementById("Resultat").innerHTML = "Merci d'avoir joué, vous avez répondu à toutes les questions";
+    }
+    else{document.getElementById("Resultat").innerHTML = "Vrai, votre série de bonnes réponses est de "+ streak;
+  }}
+  else {
+    document.getElementById("Resultat").innerHTML = "Faux, la réponse était "+question["réponse"];
+    streak = 0;
+  }
+document.getElementById("anecdote").innerHTML = question["anecdote"]
+}
+  catch(err) {
+  document.getElementById("Console").innerHTML = err.message;
+}
+  randomQ = Math.floor((Math.random() * questions.length))
+   question = questions[randomQ];
+  document.getElementById("Question").innerHTML = question["question"];
+  random = Math.floor((Math.random() * 4)+1)
+  if (random===1){
+    document.getElementsByTagName("label")[0].innerHTML = question["propositions"][0];
+    document.getElementsByTagName("label")[1].innerHTML = question["propositions"][1];
+    document.getElementsByTagName("label")[2].innerHTML = question["propositions"][2];
+    document.getElementsByTagName("label")[3].innerHTML = question["propositions"][3];
+    }
+  else if (random===2){
+    document.getElementsByTagName("label")[1].innerHTML = question["propositions"][1];
+    document.getElementsByTagName("label")[2].innerHTML = question["propositions"][2];
+    document.getElementsByTagName("label")[3].innerHTML = question["propositions"][3];
+    document.getElementsByTagName("label")[0].innerHTML = question["propositions"][0];
+    }
+  else if (random===3){
+    document.getElementsByTagName("label")[2].innerHTML = question["propositions"][2];
+    document.getElementsByTagName("label")[3].innerHTML = question["propositions"][3];
+    document.getElementsByTagName("label")[0].innerHTML = question["propositions"][0];
+    document.getElementsByTagName("label")[1].innerHTML = question["propositions"][1];
+  }
+  else{
+    document.getElementsByTagName("label")[3].innerHTML = question["propositions"][3];
+    document.getElementsByTagName("label")[0].innerHTML = question["propositions"][0];
+    document.getElementsByTagName("label")[1].innerHTML = question["propositions"][1];
+    document.getElementsByTagName("label")[2].innerHTML = question["propositions"][2];
+  }
+}
+
+    
+</script>
+</html>
